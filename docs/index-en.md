@@ -12,9 +12,9 @@ GPT-SoVITS is an open-source zero-shot text-to-speech and voice-cloning project.
 
 2. Review the price and click **Create**.
 
-3. The instance finishes deploying in about 2 minutes. On the instance details page, the **Outputs** section lists `gpt-sovits_9874_url` and `gpt-sovits_9872_url`; click **Secure Proxy** next to an address to open it.
+3. The instance finishes deploying in about 2 minutes. On the instance details page, the outputs card lists `gpt-sovits_9874_url` and `gpt-sovits_9872_url`; click **Secure Proxy** next to an address to open it.
 
-   ![Instance details](service-detail.png)
+   ![Instance outputs](instance-outputs.png)
 
 4. `gpt-sovits_9874_url` opens the main WebUI. Go to **1-GPT-SoVITS-TTS** → **1C-推理 (Inference)** to start synthesizing.
 
