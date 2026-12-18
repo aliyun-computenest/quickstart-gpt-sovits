@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="计算巢是阿里云开放给企业应用服务商的服务管理平台。服务商能够在计算巢上发布私有化部署服务，为其客户提供云上软件一键部署的能力；同时也支持全托管模式的服务，赋能服务商托管其客户资源。">
+  <title>中文 - Aliyun 计算巢 x GPT-SoVITS</title>
+
+  <link rel="shortcut icon" href="img/favicon.ico">
+
+  <link rel="stylesheet" href="https://unpkg.com/purecss@1.0.0/build/pure-min.css">
+  <link rel="stylesheet" href="css/theme.css">
+  
+
+  
+
+  
+  
+
+  
+    <script src="search/main.js"></script>
+  
+
+  
+
+  <script src="js/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</head>
+
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-inner">
+        <div class="logo">
+          <img src="./img/logo-2x.png">
+        </div>
+        <div class="nav-list">
+          <ul>
+          
+              <li><a href="#gpt-sovits">GPT-SoVITS社区版计算巢部署文档</a></li>
+              
+                  <li><a href="#_1">服务说明</a></li>
+                  
+              
+                  <li><a href="#_2">服务实例部署流程</a></li>
+                  
+                      <li class="li-h3"><a href="#_3">部署步骤</a></li>
+                  
+              
+                  <li><a href="#_4">首次使用配置</a></li>
+                  
+                      <li class="li-h3"><a href="#1">1. 完成一次零样本合成</a></li>
+                  
+                      <li class="li-h3"><a href="#2">2. 输出地址的用途</a></li>
+                  
+                      <li class="li-h3"><a href="#3-api">3. 用 API 合成（可选）</a></li>
+                  
+                      <li class="li-h3"><a href="#4">4. 音色微调训练（可选）</a></li>
+                  
+              
+                  <li><a href="#_5">安全与使用说明</a></li>
+                  
+              
+          
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="content theme-github">
+      
+      <div class="content-inner">        
+        
+        <h1 id="gpt-sovits">GPT-SoVITS社区版计算巢部署文档</h1>
+<h2 id="_1">服务说明</h2>
+<p>GPT-SoVITS 是一款开源的零样本语音合成与音色微调项目，上传 3~10 秒参考音频即可用该音色朗读任意文本，用 1 分钟语音样本可微调出专属音色模型，支持中文、英文、日文、韩文和粤语，自带 WebUI 与推理 API。</p>
+<h2 id="_2">服务实例部署流程</h2>
+<h3 id="_3">部署步骤</h3>
+<ol>
+<li>单击<a href="https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&amp;ServiceId=service-00b24b90ee354ce8b8e1">部署链接</a>，进入服务实例部署界面，根据界面提示，填写参数完成部署。</li>
+</ol>
+<p><img alt="创建服务实例" src="create-instance.png" /></p>
+<ol>
+<li>
+<p>确认询价明细后点击 <strong>下一步：确认订单</strong>，同意服务协议并点击 <strong>立即创建</strong>。</p>
+</li>
+<li>
+<p>等待服务实例部署完成（约 2 分钟）。部署完成后，在服务实例详情页的 <strong>立即使用</strong> 卡片中查看 <code>gpt-sovits_9874_url</code> 与 <code>gpt-sovits_9872_url</code>，点击地址右侧的 <strong>安全代理访问</strong> 打开页面。</p>
+</li>
+</ol>
+<p><img alt="实例输出" src="instance-outputs.png" /></p>
+<ol>
+<li>打开 <code>gpt-sovits_9874_url</code> 对应的页面即进入主 WebUI，首页为中文，可直接在 <strong>1-GPT-SoVITS-TTS</strong> 的 <strong>1C-推理</strong> 页开始合成。</li>
+</ol>
+<p><img alt="GPT-SoVITS WebUI" src="app.png" /></p>
+<h2 id="_4">首次使用配置</h2>
+<h3 id="1">1. 完成一次零样本合成</h3>
+<p>主 WebUI 只提供训练与调度入口，推理表单在独立的 TTS 推理页上，需要先在主 WebUI 里把它启动：</p>
+<ol>
+<li>打开 <code>gpt-sovits_9874_url</code>，切到 <strong>1-GPT-SoVITS-TTS</strong> → <strong>1C-推理</strong>。</li>
+<li>点击 <strong>开启TTS推理WebUI</strong>，等待日志提示启动完成。</li>
+<li>打开 <code>gpt-sovits_9872_url</code>，上传一段 <strong>3~10 秒</strong> 的参考音频并填写它对应的文本。</li>
+<li>在待合成文本框输入内容，选择切分方式后点击 <strong>合成</strong>，页面下方出现音频即可试听。</li>
+</ol>
+<p>首次合成要加载底模，CPU 实例上约需 1 分钟；模型加载完成后，16 核规格合成一句十余字的中文约 8 秒。</p>
+<h3 id="2">2. 输出地址的用途</h3>
+<table>
+<thead>
+<tr>
+<th>输出项</th>
+<th>页面</th>
+<th>启动方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gpt-sovits_9874_url</code></td>
+<td>主 WebUI（数据处理、训练、推理开关）</td>
+<td>部署完成即可访问</td>
+</tr>
+<tr>
+<td><code>gpt-sovits_9872_url</code></td>
+<td>TTS 推理页</td>
+<td>需先在 9874 的 <strong>1C-推理</strong> 点击 <strong>开启TTS推理WebUI</strong></td>
+</tr>
+</tbody>
+</table>
+<p>主 WebUI 上启动的人声分离（9873）、音频标注（9871）等子页面，以及推理 API（9880），控制台不提供代理入口，需要在同 VPC 内的机器上访问实例内网 IP 的对应端口，或经 ECS 控制台的 <strong>会话管理</strong> 免公网登录实例后使用本机地址。</p>
+<h3 id="3-api">3. 用 API 合成（可选）</h3>
+<p>程序化调用走 9880 端口，实例无公网 IP，可在 ECS 控制台用 <strong>会话管理</strong> 免公网登录实例后调用本机地址，也可以从同一 VPC 内的其他机器访问实例内网 IP 的 9880 端口：</p>
+<pre><code class="language-bash">curl -X POST http://127.0.0.1:9880/tts \
+  -H 'Content-Type: application/json' \
+  -d '{
+    &quot;text&quot;: &quot;你好，这是一段测试语音。&quot;,
+    &quot;text_lang&quot;: &quot;zh&quot;,
+    &quot;ref_audio_path&quot;: &quot;/workspace/GPT-SoVITS/output/my.wav&quot;,
+    &quot;prompt_text&quot;: &quot;参考音频里说的内容&quot;,
+    &quot;prompt_lang&quot;: &quot;zh&quot;,
+    &quot;media_type&quot;: &quot;wav&quot;
+  }'
+</code></pre>
+<p><code>ref_audio_path</code> 是实例容器内的路径，通过 WebUI 上传的音频位于挂载目录 <code>/workspace/GPT-SoVITS</code> 下；也可以先调用 <code>/set_refer_audio</code> 固定参考音频再反复合成。全部参数与返回值见 <code>http://127.0.0.1:9880/docs</code>。</p>
+<h3 id="4">4. 音色微调训练（可选）</h3>
+<p>需要更贴近目标说话人的效果时，按 <strong>0-前置数据集获取工具</strong>（人声分离、切割、打标、ASR）→ <strong>1A-训练集格式化工具</strong> → <strong>1B-微调训练</strong> → <strong>1C-推理</strong> 切换权重 的顺序走一遍，1 分钟以上的干净人声即可开始训练；其中人声分离、音频标注这些子页面按上一节的方式访问。本服务运行在 CPU 实例上，训练耗时明显长于 GPU，建议先用小数据集试跑；训练产物在实例的 <code>SoVITS_weights*</code>、<code>GPT_weights*</code> 目录中。</p>
+<h2 id="_5">安全与使用说明</h2>
+<ul>
+<li>实例不分配公网 IP，两个 WebUI 通过计算巢安全代理访问，安全组只放行上述端口，不开放其他入方向端口。</li>
+<li>WebUI 与 9880 API 本身没有账号体系，访问权限由计算巢安全代理和你的阿里云账号控制，请勿把代理页面地址转发给外部人员；不需要访问时可直接停止实例。</li>
+<li>上传的音频、训练产物与合成结果都保存在实例本地，释放实例时会一并删除，请及时下载备份。</li>
+<li>克隆他人音色需取得本人授权，请勿用于伪造语音、诈骗等用途。</li>
+</ul>
+        
+      </div>
+
+      <div class="copyrights">© 2009-2022 Aliyun.com 版权所有</div>
+    </div>
+  </div>
+  
+  <!--
+  MkDocs version      : 1.6.1
+  Docs Build Date UTC : 2026-12-18 08:58:32.812234+00:00
+  -->
+</body>
+</html>

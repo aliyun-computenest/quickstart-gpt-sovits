@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="计算巢是阿里云开放给企业应用服务商的服务管理平台。服务商能够在计算巢上发布私有化部署服务，为其客户提供云上软件一键部署的能力；同时也支持全托管模式的服务，赋能服务商托管其客户资源。">
+  <title>English - Aliyun 计算巢 x GPT-SoVITS</title>
+
+  <link rel="shortcut icon" href="../img/favicon.ico">
+
+  <link rel="stylesheet" href="https://unpkg.com/purecss@1.0.0/build/pure-min.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  
+
+  
+
+  
+  
+
+  
+    <script src="../search/main.js"></script>
+  
+
+  
+
+  <script src="../js/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</head>
+
+<body>
+  <div class="container">
+    <div class="nav">
+      <div class="nav-inner">
+        <div class="logo">
+          <img src="./img/logo-2x.png">
+        </div>
+        <div class="nav-list">
+          <ul>
+          
+              <li><a href="#gpt-sovits-community-edition-on-compute-nest">GPT-SoVITS Community Edition on Compute Nest</a></li>
+              
+                  <li><a href="#overview">Overview</a></li>
+                  
+              
+                  <li><a href="#deployment">Deployment</a></li>
+                  
+              
+                  <li><a href="#first-use">First use</a></li>
+                  
+                      <li class="li-h3"><a href="#1-run-your-first-zero-shot-synthesis">1. Run your first zero-shot synthesis</a></li>
+                  
+                      <li class="li-h3"><a href="#2-what-each-output-address-is-for">2. What each output address is for</a></li>
+                  
+                      <li class="li-h3"><a href="#3-synthesis-through-the-api-optional">3. Synthesis through the API (optional)</a></li>
+                  
+                      <li class="li-h3"><a href="#4-fine-tuning-a-voice-model-optional">4. Fine-tuning a voice model (optional)</a></li>
+                  
+              
+                  <li><a href="#security-notes">Security notes</a></li>
+                  
+              
+          
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="content theme-github">
+      
+      <div class="content-inner">        
+        
+        <h1 id="gpt-sovits-community-edition-on-compute-nest">GPT-SoVITS Community Edition on Compute Nest</h1>
+<h2 id="overview">Overview</h2>
+<p>GPT-SoVITS is an open-source zero-shot text-to-speech and voice-cloning project. Upload a 3–10 second reference clip and it reads any text in that voice; with about one minute of speech you can fine-tune a dedicated voice model. It supports Chinese, English, Japanese, Korean and Cantonese, and ships with a Gradio WebUI plus an inference API.</p>
+<h2 id="deployment">Deployment</h2>
+<ol>
+<li>Click <a href="https://computenest.console.aliyun.com/service/instance/create/cn-hangzhou?type=user&amp;ServiceId=service-00b24b90ee354ce8b8e1">Deployment Link</a> to enter the service instance deployment page, and fill in the parameters according to the interface prompts to complete the deployment.</li>
+</ol>
+<p><img alt="Create instance" src="../create-instance.png" /></p>
+<ol>
+<li>
+<p>Review the price and click <strong>Create</strong>.</p>
+</li>
+<li>
+<p>The instance finishes deploying in about 2 minutes. On the instance details page, the outputs card lists <code>gpt-sovits_9874_url</code> and <code>gpt-sovits_9872_url</code>; click <strong>Secure Proxy</strong> next to an address to open it.</p>
+</li>
+</ol>
+<p><img alt="Instance outputs" src="../instance-outputs.png" /></p>
+<ol>
+<li><code>gpt-sovits_9874_url</code> opens the main WebUI. Go to <strong>1-GPT-SoVITS-TTS</strong> → <strong>1C-推理 (Inference)</strong> to start synthesizing.</li>
+</ol>
+<p><img alt="GPT-SoVITS WebUI" src="../app.png" /></p>
+<h2 id="first-use">First use</h2>
+<h3 id="1-run-your-first-zero-shot-synthesis">1. Run your first zero-shot synthesis</h3>
+<p>The main WebUI only handles data processing, training and process switching — the synthesis form lives on a separate TTS inference page that you have to start first:</p>
+<ol>
+<li>Open <code>gpt-sovits_9874_url</code> and switch to <strong>1-GPT-SoVITS-TTS</strong> → <strong>1C-推理 (Inference)</strong>.</li>
+<li>Click <strong>开启TTS推理WebUI (Start TTS Inference WebUI)</strong> and wait until the log says it is up.</li>
+<li>Open <code>gpt-sovits_9872_url</code>, upload a reference clip of <strong>3–10 seconds</strong> and fill in what is said in it.</li>
+<li>Type the text to synthesize, pick a splitting mode and click <strong>Synthesize</strong>; the audio appears below.</li>
+</ol>
+<p>The first request loads the base model, which takes about a minute on CPU. After that, a 16-vCPU instance synthesizes a sentence of a dozen characters in roughly 8 seconds.</p>
+<h3 id="2-what-each-output-address-is-for">2. What each output address is for</h3>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Page</th>
+<th>How to start it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gpt-sovits_9874_url</code></td>
+<td>Main WebUI (data processing, training, inference switches)</td>
+<td>Available right after deployment</td>
+</tr>
+<tr>
+<td><code>gpt-sovits_9872_url</code></td>
+<td>TTS inference page</td>
+<td>Start it from <strong>1C-推理 (Inference)</strong> on 9874 first</td>
+</tr>
+</tbody>
+</table>
+<p>The other pages you can start from the main WebUI — vocal separation (9873) and audio labeling (9871) — and the inference API (9880) have no proxy button in the console. Reach them through the instance's private IP from another machine in the same VPC, or connect to the instance with <strong>Session Manager</strong> in the ECS console and use the loopback address.</p>
+<h3 id="3-synthesis-through-the-api-optional">3. Synthesis through the API (optional)</h3>
+<p>Programmatic calls use port 9880. The instance has no public IP, so connect from the ECS console via <strong>Session Manager</strong> (no public IP needed) and call the loopback address, or call the instance's private IP on port 9880 from another machine in the same VPC:</p>
+<pre><code class="language-bash">curl -X POST http://127.0.0.1:9880/tts \
+  -H 'Content-Type: application/json' \
+  -d '{
+    &quot;text&quot;: &quot;Hello, this is a test sentence.&quot;,
+    &quot;text_lang&quot;: &quot;en&quot;,
+    &quot;ref_audio_path&quot;: &quot;/workspace/GPT-SoVITS/output/my.wav&quot;,
+    &quot;prompt_text&quot;: &quot;what the reference clip says&quot;,
+    &quot;prompt_lang&quot;: &quot;en&quot;,
+    &quot;media_type&quot;: &quot;wav&quot;
+  }'
+</code></pre>
+<p><code>ref_audio_path</code> is a path inside the container — audio uploaded through the WebUI lives under the mounted directory <code>/workspace/GPT-SoVITS</code>. Call <code>/set_refer_audio</code> once to pin a reference clip and then synthesize repeatedly. The full parameter list is documented at <code>http://127.0.0.1:9880/docs</code>.</p>
+<h3 id="4-fine-tuning-a-voice-model-optional">4. Fine-tuning a voice model (optional)</h3>
+<p>For a closer match to a target speaker, go through <strong>0-前置数据集获取工具 (Data Pre-processing)</strong> (separation, slicing, labeling, ASR) → <strong>1A-训练集格式化工具 (Dataset Formatting)</strong> → <strong>1B-微调训练 (Fine-tuning)</strong> → switch the weights in <strong>1C-推理 (Inference)</strong>; reach the separation and labeling sub-pages as described above. One minute of clean speech is enough to start. This service runs on CPU instances, so training takes considerably longer than on a GPU — try a small dataset first. Training outputs are written to the <code>SoVITS_weights*</code> and <code>GPT_weights*</code> directories on the instance.</p>
+<h2 id="security-notes">Security notes</h2>
+<ul>
+<li>The instance has no public IP. The two WebUI pages are reached through the ComputeNest Secure Proxy, and the security group only opens the ports listed above.</li>
+<li>Neither the WebUI nor the API on 9880 has its own accounts — access is controlled by the Secure Proxy and your Alibaba Cloud account. Do not forward proxy pages to people outside your team, and stop the instance when you no longer need it.</li>
+<li>Uploaded audio, training artifacts and synthesized files are stored on the instance and are deleted when the instance is released, so download and back them up in time.</li>
+<li>Clone a voice only with the speaker's consent; do not use the service to impersonate or deceive others.</li>
+</ul>
+        
+      </div>
+
+      <div class="copyrights">© 2009-2022 Aliyun.com 版权所有</div>
+    </div>
+  </div>
+  
+  <!--
+  MkDocs version      : 1.6.1
+  Docs Build Date UTC : 2026-12-18 08:58:32.832934+00:00
+  -->
+</body>
+</html>
